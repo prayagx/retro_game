@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Lies: Cyberpunk Mystery</title>
+    <!-- Retro Pixel Font -->
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Custom Terminal Cursor -->
+    <div id="custom-cursor"></div>
+
+    <!-- Screen FX -->
+    <div class="crt-overlay"></div>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <div class="terminal-shell crt-power-on">
+        
+        <header class="game-header">
+            <div class="brand">
+                <h1>NEON LIES</h1>
+                <span class="version-tag">v. SEC_4.0</span>
+            </div>
+            <div class="system-status">
+                <button id="bgm-toggle" class="sys-btn" style="margin-right: 15px;">BGM: ON [X]</button>
+                SYS.OP: ONLINE <span class="blink-dot"></span>
+            </div>
+        </header>
+
+        <!-- Start Screen Overlay -->
+        <div id="start-screen" class="start-screen">
+            <h2 class="glitch-anim">NEON LIES</h2>
+            <p>A Cyberpunk Murder Mystery.</p>
+            <br>
+            <p>The rain never stops in Sector 4. The body of a prominent netrunner, 'Zero', lies in the alley. It's your job to find out why.</p>
+            <br>
+            <button id="start-btn" class="choice-btn">> [ INITIALIZE_SYSTEM ]</button>
+        </div>
+
+        <div id="game-dashboard" class="dashboard-grid" style="display: none;">
+            
+            <!-- Left Column: Portrait & Stats -->
+            <div class="col-left">
+                <div class="panel portrait-panel">
+                    <div class="panel-title">SUBJECT DATA</div>
+                    <div class="portrait-wrapper">
+                        <!-- Dicebear Pixel API -->
+                        <img id="speaker-portrait" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Portrait">
+                    </div>
+                    <h3 id="speaker-name" class="glitch-text" data-text="System">System</h3>
+                </div>
+
+                <div class="panel inventory-panel">
+                    <div class="panel-title">EVIDENCE (<span id="clue-count">0</span>)</div>
+                    <ul id="inventory-list">
+                        <li class="empty-inv">No data blocks recovered.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Column: Text & Action -->
+            <div class="col-right">
+                <div class="panel dialogue-panel">
+                    <div class="panel-title">CONSOLE OUTPUT</div>
+                    <div class="dialogue-content">
+                        <p id="dialogue-text"></p>
+                    </div>
+                </div>
+
+                <div class="panel actions-panel">
+                    <div class="panel-title">INPUT REQUIRED</div>
+                    <div class="choices-container" id="choices-container">
+                        <!-- Buttons dynamically injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Toast Notification for Clues -->
+    <div id="toast-container"></div>
+
+    <!-- How It Was Made Overlay -->
+    <button id="about-btn" onclick="toggleAboutModal()">[ LOG: Dev_Notes ]</button>
+    
+    <div id="about-modal" style="display: none;">
+        <div class="modal-content panel">
+            <div class="panel-title">SYS.INFO // PROMPT ENGINEERING</div>
+            <h2 class="highlight-magenta">Pre-generated JSON Brain</h2>
+            <p>Instead of hitting an expensive API every turn, an LLM was prompted to generate an massive dialogue tree with conditional logic, triggers, and rewards embedded directly into a JSON structure.</p>
+            <p>Added custom Web Audio API sounds, CSS CRT effects, and glitch animations.</p>
+            <button class="choice-btn" onclick="toggleAboutModal()">> [ CLOSE_LOG ]</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

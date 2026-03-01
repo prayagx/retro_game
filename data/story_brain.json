@@ -1,0 +1,475 @@
+{
+    "title": "Neon Lies: A Cyberpunk Mystery (Extended Cut)",
+    "start_node": "intro",
+    "characters": {
+        "Jax": {
+            "name": "Jax",
+            "role": "Bartender",
+            "portrait": "https://api.dicebear.com/7.x/pixel-art/svg?seed=Jax&backgroundColor=b6e3f4"
+        },
+        "Vane": {
+            "name": "Vane",
+            "role": "Corp Exec",
+            "portrait": "https://api.dicebear.com/7.x/pixel-art/svg?seed=Vane&backgroundColor=ffdfbf"
+        },
+        "Kira": {
+            "name": "Kira",
+            "role": "Netrunner",
+            "portrait": "https://api.dicebear.com/7.x/pixel-art/svg?seed=Kira&backgroundColor=c0aede"
+        },
+        "Rook": {
+            "name": "Rook",
+            "role": "Street Doc",
+            "portrait": "https://api.dicebear.com/7.x/pixel-art/svg?seed=Rook&backgroundColor=d9ead3"
+        },
+        "Lex": {
+            "name": "Lex",
+            "role": "Bouncer",
+            "portrait": "https://api.dicebear.com/7.x/pixel-art/svg?seed=Lex&backgroundColor=ea9999"
+        }
+    },
+    "nodes": {
+        "intro": {
+            "text": "The rain never stops in Sector 4. The body of a prominent netrunner, '**Zero**', lies in the alley behind the Neon Lotus. It's your job to find out why.",
+            "speaker": "System",
+            "choices": [
+                {
+                    "text": "Examine the body in the alley",
+                    "next_node": "examine_body"
+                },
+                {
+                    "text": "Enter the Neon Lotus bar",
+                    "next_node": "neon_lotus"
+                }
+            ]
+        },
+        "examine_body": {
+            "text": "You kneel beside Zero. His neural port is scorched—classic black-ice feedback. Beside his rigid hand, you find a neon-pink matchbook from the '**Neon Lotus**', and a suspiciously clean data drive. You also notice track marks on his arm, fresh from a '**Street Doc**'.",
+            "speaker": "Detective",
+            "rewards": [
+                {
+                    "id": "lotus_matchbook",
+                    "name": "Lotus Matchbook"
+                },
+                {
+                    "id": "clean_drive",
+                    "name": "Blank Data Drive"
+                },
+                {
+                    "id": "medical_lead",
+                    "name": "Fresh Track Marks"
+                }
+            ],
+            "choices": [
+                {
+                    "text": "Head into the Neon Lotus",
+                    "next_node": "neon_lotus"
+                },
+                {
+                    "text": "Visit Rook's Cyber-Clinic down the street",
+                    "next_node": "rook_clinic"
+                }
+            ]
+        },
+        "neon_lotus": {
+            "text": "The heavy bass of synthwave rattles your teeth. **Jax** the bartender wiped down the counter. In a VIP booth, **Vane**, a slick corporate fixer, sips a glowing drink. A massive bouncer named **Lex** blocks the back room.",
+            "speaker": "System",
+            "choices": [
+                {
+                    "text": "Approach Jax (Bartender)",
+                    "next_node": "talk_jax_intro"
+                },
+                {
+                    "text": "Approach Vane (Corp Exec)",
+                    "next_node": "talk_vane_intro"
+                },
+                {
+                    "text": "Approach Lex (Bouncer)",
+                    "next_node": "talk_lex_intro"
+                },
+                {
+                    "text": "Go outside to the alley",
+                    "next_node": "alley_hub"
+                }
+            ]
+        },
+        "alley_hub": {
+            "text": "You are back in the rain-slicked alleyway outside the Neon Lotus.",
+            "speaker": "System",
+            "choices": [
+                {
+                    "text": "Examine Zero's body again",
+                    "next_node": "examine_body"
+                },
+                {
+                    "text": "Enter the Neon Lotus bar",
+                    "next_node": "neon_lotus"
+                },
+                {
+                    "text": "Walk down the street to Rook's Cyber-Clinic",
+                    "next_node": "rook_clinic"
+                }
+            ]
+        },
+        "talk_jax_intro": {
+            "text": "What can I pour you, Detective? Make it quick, it's a busy night.",
+            "speaker": "Jax",
+            "choices": [
+                {
+                    "text": "Did you know Zero? He was found dead outside.",
+                    "next_node": "jax_zero_response"
+                },
+                {
+                    "text": "[Show Lotus Matchbook] 'Did Zero drop this?'",
+                    "required_clues": [
+                        "lotus_matchbook"
+                    ],
+                    "next_node": "jax_matchbook_response"
+                },
+                {
+                    "text": "[Show Blank Data Drive] 'Seen this drive?'",
+                    "required_clues": [
+                        "clean_drive"
+                    ],
+                    "next_node": "jax_drive_response"
+                },
+                {
+                    "text": "[Show Vane's Contract] 'Know anything about Vane hiring Zero?'",
+                    "required_clues": [
+                        "vane_contract"
+                    ],
+                    "next_node": "jax_vane_contract"
+                },
+                {
+                    "text": "Nevermind. I'll look around.",
+                    "next_node": "neon_lotus"
+                }
+            ]
+        },
+        "jax_zero_response": {
+            "text": "Zero? Yeah, he's a regular. Always paid in creds. Quiet guy. Looked nervous tonight though. Kept looking over at Lex by the back door.",
+            "speaker": "Jax",
+            "choices": [
+                {
+                    "text": "Back to questions...",
+                    "next_node": "talk_jax_intro"
+                }
+            ]
+        },
+        "jax_matchbook_response": {
+            "text": "Hey, that's one of Vane's reserved matchbooks. VIPs only. Vane's sitting right over there. Maybe ask him?",
+            "speaker": "Jax",
+            "rewards": [
+                {
+                    "id": "vane_lead",
+                    "name": "Lead: Vane's Matchbook"
+                }
+            ],
+            "choices": [
+                {
+                    "text": "Back to questions...",
+                    "next_node": "talk_jax_intro"
+                }
+            ]
+        },
+        "jax_drive_response": {
+            "text": "Whoa. Put that away. That's a 'Black-Ice' drive. Kira usually deals in that hardware. She operates out of the back room, but Lex won't let you in without a VIP pass.",
+            "speaker": "Jax",
+            "rewards": [
+                {
+                    "id": "kira_lead",
+                    "name": "Lead: Kira the Netrunner"
+                }
+            ],
+            "choices": [
+                {
+                    "text": "Back to questions...",
+                    "next_node": "talk_jax_intro"
+                }
+            ]
+        },
+        "jax_vane_contract": {
+            "text": "Heh. Vane hiring Zero? Doesn't surprise me. Vane uses disposable assets all the time. But I bet Vane wasn't the only one Zero was dealing with.",
+            "speaker": "Jax",
+            "choices": [
+                {
+                    "text": "Back to questions...",
+                    "next_node": "talk_jax_intro"
+                }
+            ]
+        },
+        "talk_vane_intro": {
+            "text": "I don't speak to badge-carriers unless they have a warrant. Step away.",
+            "speaker": "Vane",
+            "choices": [
+                {
+                    "text": "I'm investigating a murder. Are you Vane?",
+                    "next_node": "vane_murder"
+                },
+                {
+                    "text": "[Confront with Matchbook] 'This was found on a body out back.'",
+                    "required_clues": [
+                        "vane_lead"
+                    ],
+                    "next_node": "vane_defensive"
+                },
+                {
+                    "text": "[Show Medical Report] 'Why was Zero heavily sedated?'",
+                    "required_clues": [
+                        "rook_report"
+                    ],
+                    "next_node": "vane_sedation"
+                },
+                {
+                    "text": "Leave him alone.",
+                    "next_node": "neon_lotus"
+                }
+            ]
+        },
+        "vane_murder": {
+            "text": "People die in this city every hour, Detective. It's not my concern. I'm just here for the music.",
+            "speaker": "Vane",
+            "choices": [
+                {
+                    "text": "Back...",
+                    "next_node": "talk_vane_intro"
+                }
+            ]
+        },
+        "vane_defensive": {
+            "text": "I give those out to lots of people. Zero was doing a job for me, yes. He was supposed to copy a file onto a secure drive. He never delivered. If you want proof, take this data-slate. It's his contract.",
+            "speaker": "Vane",
+            "rewards": [
+                {
+                    "id": "vane_contract",
+                    "name": "Vane's Contract w/ Zero"
+                }
+            ],
+            "choices": [
+                {
+                    "text": "[Show Blank Data Drive] 'Like this one?'",
+                    "required_clues": [
+                        "clean_drive"
+                    ],
+                    "next_node": "vane_confession"
+                },
+                {
+                    "text": "I need to look into this more.",
+                    "next_node": "talk_vane_intro"
+                }
+            ]
+        },
+        "vane_confession": {
+            "text": "That's it! But it looks totally wiped. If he tried inserting that without the right bypass, the Black-Ice would have fried his brain. I didn't kill him, Kira's security software did! Here, take my VIP pass. Talk to Lex and tell him I sent you.",
+            "speaker": "Vane",
+            "rewards": [
+                {
+                    "id": "vip_pass",
+                    "name": "Vane's VIP Pass"
+                }
+            ],
+            "choices": [
+                {
+                    "text": "I'll talk to Lex.",
+                    "next_node": "neon_lotus"
+                }
+            ]
+        },
+        "vane_sedation": {
+            "text": "Sedated? I don't know anything about that. I need my runners sharp. If he was drugged up, he was a liability.",
+            "speaker": "Vane",
+            "choices": [
+                {
+                    "text": "Back...",
+                    "next_node": "talk_vane_intro"
+                }
+            ]
+        },
+        "talk_lex_intro": {
+            "text": "*Lex crosses his massive cyber-arms.* 'Back room is VIP only. Get lost, flatfoot.'",
+            "speaker": "Lex",
+            "choices": [
+                {
+                    "text": "I need to talk to Kira.",
+                    "next_node": "lex_refuse"
+                },
+                {
+                    "text": "[Show Vane's VIP Pass] 'Vane said this gets me in.'",
+                    "required_clues": [
+                        "vip_pass"
+                    ],
+                    "next_node": "kira_hideout"
+                },
+                {
+                    "text": "Leave.",
+                    "next_node": "neon_lotus"
+                }
+            ]
+        },
+        "lex_refuse": {
+            "text": "Deaf as well as stupid? VIP. ONLY.",
+            "speaker": "Lex",
+            "choices": [
+                {
+                    "text": "Back.",
+                    "next_node": "talk_lex_intro"
+                }
+            ]
+        },
+        "rook_clinic": {
+            "text": "The clinic smells of antiseptic and stale blood. **Rook**, a frantic man covered in mechanical grease, is calibrating a robotic scalpel.",
+            "speaker": "System",
+            "choices": [
+                {
+                    "text": "[Ask about Track Marks] 'Did you treat a runner named Zero recently?'",
+                    "required_clues": [
+                        "medical_lead"
+                    ],
+                    "next_node": "rook_zero"
+                },
+                {
+                    "text": "[Show Clean Drive] 'Can you analyze this drive?'",
+                    "required_clues": [
+                        "clean_drive"
+                    ],
+                    "next_node": "rook_drive"
+                },
+                {
+                    "text": "Leave the clinic and go to the alley.",
+                    "next_node": "alley_hub"
+                }
+            ]
+        },
+        "rook_zero": {
+            "text": "Zero? Yeah. He came in a few hours ago, sweating bullets. He begged me to inject him with a massive dose of 'Nerve-Dull'. Said he had to bypass a lethal Black-Ice terminal and he needed to stop his heart rate from spiking.",
+            "speaker": "Rook",
+            "rewards": [
+                {
+                    "id": "rook_report",
+                    "name": "Rook's Medical Report"
+                }
+            ],
+            "choices": [
+                {
+                    "text": "Nerve-Dull? Doesn't that slow your reflexes?",
+                    "next_node": "rook_nerve"
+                },
+                {
+                    "text": "Back.",
+                    "next_node": "rook_clinic"
+                }
+            ]
+        },
+        "rook_nerve": {
+            "text": "Exactly! If he went up against top-tier ICE while on that stuff, he wouldn't have been able to jack out in time if things went south. Whoever put that ICE up... it was a death sentence either way.",
+            "speaker": "Rook",
+            "rewards": [
+                {
+                    "id": "fatal_flaw",
+                    "name": "Clue: Zero couldn't jack out."
+                }
+            ],
+            "choices": [
+                {
+                    "text": "Back.",
+                    "next_node": "rook_clinic"
+                }
+            ]
+        },
+        "rook_drive": {
+            "text": "I'm a meat-mechanic, not a code-jockey. I can't read that. But just looking at the casing... that's military-grade. Kira's the only one in this sector who touches that stuff.",
+            "speaker": "Rook",
+            "choices": [
+                {
+                    "text": "Back.",
+                    "next_node": "rook_clinic"
+                }
+            ]
+        },
+        "kira_hideout": {
+            "text": "Lex steps aside. The back room smells of ozone and cheap takeout. Kira is jacked into a terminal, screens reflecting on her visor. She yanks off the headset.",
+            "speaker": "System",
+            "choices": [
+                {
+                    "text": "Talk to Kira",
+                    "next_node": "talk_kira_intro"
+                },
+                {
+                    "text": "Go back to the bar",
+                    "next_node": "neon_lotus"
+                }
+            ]
+        },
+        "talk_kira_intro": {
+            "text": "What? Can't you see I'm compiling? Make it fast.",
+            "speaker": "Kira",
+            "choices": [
+                {
+                    "text": "Zero is dead. Scorched port.",
+                    "next_node": "kira_zero"
+                },
+                {
+                    "text": "[Show Blank Data Drive] 'You know what this is.'",
+                    "required_clues": [
+                        "clean_drive",
+                        "kira_lead"
+                    ],
+                    "next_node": "kira_confront"
+                }
+            ]
+        },
+        "kira_zero": {
+            "text": "Zero? Fried? Damn... he was sloppy, but I didn't think he'd trip a lethal counter-measure. He's been skimming data off the local node for weeks.",
+            "speaker": "Kira",
+            "choices": [
+                {
+                    "text": "Back...",
+                    "next_node": "talk_kira_intro"
+                }
+            ]
+        },
+        "kira_confront": {
+            "text": "Where did you get that?! Zero stole that from ME. He was trying to fence it to Vane for double the cut. I just set up a standard defensive perimeter on my server!",
+            "speaker": "Kira",
+            "choices": [
+                {
+                    "text": "[Provide Fatal Flaw] 'Except Zero was dosed with Nerve-Dull. He couldn't jack out in time. Your defense killed him.'",
+                    "required_clues": [
+                        "fatal_flaw"
+                    ],
+                    "next_node": "kira_breakdown"
+                },
+                {
+                    "text": "Arrest Kira for Corporate Sabotage. (Secondary Ending)",
+                    "next_node": "end_game_sabo"
+                }
+            ]
+        },
+        "kira_breakdown": {
+            "text": "Nerve-Dull?! Why would he... He knew the ICE was lethal! He knew it! I didn't mean for him to die, I swear! I just wanted to scare him!",
+            "speaker": "Kira",
+            "rewards": [
+                {
+                    "id": "kira_confession",
+                    "name": "Kira's Manslaughter Confession"
+                }
+            ],
+            "choices": [
+                {
+                    "text": "Arrest Kira for Manslaughter. (True Ending)",
+                    "next_node": "end_game_win"
+                }
+            ]
+        },
+        "end_game_sabo": {
+            "text": "You slap the electro-cuffs on Kira for data theft, but the murder charge won't stick without proof she intended to kill him. Vane walks free. A hollow victory in Sector 4.\n\n**NEUTRAL ENDING**",
+            "speaker": "System",
+            "choices": []
+        },
+        "end_game_win": {
+            "text": "You slap the electro-cuffs on Kira. With Rook's medical report and Kira's confession, she'll face a manslaughter charge for deploying lethal countermeasures. Another case closed in Sector 4. The rain washes the neon streets clean, but this city never truly changes. \n\n**TRUE ENDING UNLOCKED**",
+            "speaker": "System",
+            "choices": []
+        }
+    }
+}
